@@ -11,6 +11,15 @@
 
 Polls the macOS text clipboard and keeps a rolling history; lets you re-copy any entry. Skips likely secrets so credentials aren't persisted. Stdlib only (pbpaste/pbcopy).
 
+## Installation
+
+Clone the private repository, then run the documented commands from its root. Install any dependencies listed under Requirements.
+
+```bash
+git clone https://github.com/SUDARSHANCHAUDHARI/ClipboardHistory.git
+cd ClipboardHistory
+```
+
 ## Usage
 
 ```bash
@@ -24,6 +33,10 @@ python3 clip_history.py --about
 ## Requirements
 
 - Python 3 (standard library only — no dependencies)
+
+## Tools catalog
+
+Part of the private [SudarshanTechLabs Tools Catalog](https://github.com/SUDARSHANCHAUDHARI/ToolsCatalog), which tracks related utilities and portfolio readiness.
 
 ## About
 
