@@ -11,6 +11,13 @@
 
 Polls the macOS text clipboard and keeps a rolling history; lets you re-copy any entry. Skips likely secrets so credentials aren't persisted. Stdlib only (pbpaste/pbcopy).
 
+## Screenshot
+
+<!-- Add a screenshot at docs/screenshot.png, then uncomment:
+<p align="center"><img src="docs/screenshot.png" alt="ClipboardHistory screenshot" width="640"></p>
+-->
+_Screenshot coming soon._
+
 ## Installation
 
 Clone the private repository, then run the documented commands from its root. Install any dependencies listed under Requirements.
