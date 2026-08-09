@@ -1,22 +1,36 @@
-# ClipboardHistory
+<h1 align="center">ClipboardHistory</h1>
 
-Menu-bar clipboard history (SwiftBar/xbar plugin + helper). Polls the text clipboard on each
-refresh (5s), keeps the last 30 entries, click one to re-copy it. Stdlib only (pbpaste/pbcopy).
+<p align="center">Polls the macOS text clipboard and keeps a rolling history; lets you re-copy any entry</p>
 
-## Privacy
-History is stored **plaintext** at `~/Library/Application Support/ClipboardHistory/history.json`.
-Entries matching common secret patterns (API keys, tokens, `password`, PEM headers) are **skipped**,
-but this is best-effort — don't treat the file as safe for real secrets. "Clear history" wipes it.
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3-3776AB?logo=python&logoColor=white" alt="Python 3">
+  <img src="https://img.shields.io/badge/platform-macOS-000000?logo=apple" alt="macOS">
+  <img src="https://img.shields.io/badge/version-1.0-6f42c1" alt="Version 1.0">
+  <img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT license">
+</p>
 
-## Install (SwiftBar)
+Polls the macOS text clipboard and keeps a rolling history; lets you re-copy any entry. Skips likely secrets so credentials aren't persisted. Stdlib only (pbpaste/pbcopy).
+
+## Usage
+
 ```bash
-ln -sf "$PWD/clipboardhistory.5s.py" \
-  "$HOME/SUDARSHAN_CODE/sudarshan_repos/Config/AILaunchers/cockpit/plugins/clipboardhistory.5s.py"
+python3 clip_history.py poll        # capture current clipboard into history (called by the plugin)
+python3 clip_history.py copy N      # re-copy history entry N to the clipboard
+python3 clip_history.py list        # print history (debug)
+python3 clip_history.py clear
+python3 clip_history.py --about
 ```
-Only `clipboardhistory.5s.py` goes in the plugin dir; it calls `clip_history.py`.
 
-## Use
-- 📋 → last 30 copies (newest first). Click one → re-copied to clipboard.
-- Clear history.
+## Requirements
 
-CLI: `python3 clip_history.py poll|copy N|list|clear|--about`
+- Python 3 (standard library only — no dependencies)
+
+## About
+
+**ClipboardHistory** v1.0 — part of the SudarshanTechLabs Tools collection.
+
+Author: Sudarshan Chaudhari · Company: SudarshanTechLabs  
+© 2026 SudarshanTechLabs. All rights reserved.  
+[sunny.sudarshan@gmail.com](mailto:sunny.sudarshan@gmail.com)
+
+Licensed under the [MIT License](LICENSE).
