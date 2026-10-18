@@ -27,7 +27,9 @@ MAX = 30
 ABOUT = ("\n  ClipboardHistory v1.0\n  Author:  Sudarshan Chaudhari\n  Company: SudarshanTechLabs\n"
          "  © 2026 SudarshanTechLabs. All rights reserved.\n  sunny.sudarshan@gmail.com\n")
 
-SECRET = re.compile(r'(AKIA[0-9A-Z]{16}|gh[pousr]_[A-Za-z0-9]{20,}|sk-[A-Za-z0-9\-]{20,}|'
+SECRET = re.compile(r'((AKIA|ASIA)[0-9A-Z]{16}|gh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|'
+                    r'sk-[A-Za-z0-9\-]{20,}|(sk|rk)_(live|test)_[A-Za-z0-9]{10,}|xox[abpr]-[A-Za-z0-9\-]{10,}|'
+                    r'eyJ[A-Za-z0-9_\-]{5,}\.[A-Za-z0-9_\-]{5,}\.[A-Za-z0-9_\-]+|'
                     r'-----BEGIN|AIza[0-9A-Za-z\-_]{20,}|password|secret|api[_-]?key)', re.I)
 
 
