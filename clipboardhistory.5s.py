@@ -15,6 +15,9 @@ HELPER = os.path.join(os.path.dirname(os.path.realpath(__file__)), "clip_history
 PY = sys.executable or "/usr/bin/python3"
 HIST = Path.home() / "Library" / "Application Support" / "ClipboardHistory" / "history.json"
 
+sys.path.insert(0, os.path.dirname(HELPER))
+from clip_history import key  # noqa: E402  same id the helper's `copy` matches on
+
 
 def esc(s: str) -> str:
     # one-line, SwiftBar-safe (| and newlines break menu lines)
@@ -33,11 +36,11 @@ print("📋")
 print("---")
 if not items:
     print("Clipboard history empty")
-for i, x in enumerate(items):
+for x in items:
     label = esc(x)
     if len(label) > 50:
         label = label[:50] + "…"
-    print(f"{label} | shell={PY} param1={HELPER} param2=copy param3={i} terminal=false refresh=true")
+    print(f"{label} | shell={PY} param1={HELPER} param2=copy param3={key(x)} terminal=false refresh=true")
 print("---")
 print(f"Clear history | shell={PY} param1={HELPER} param2=clear terminal=false refresh=true")
 print("About ClipboardHistory")
