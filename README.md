@@ -32,7 +32,7 @@ ln -sf "$PWD/ClipboardHistory/clipboardhistory.5s.py" "$HOME/Library/Application
 
 ```bash
 python3 clip_history.py poll        # capture current clipboard into history (called by the plugin)
-python3 clip_history.py copy N      # re-copy history entry N to the clipboard
+python3 clip_history.py copy ID     # re-copy the history entry with this ID (shown by `list`)
 python3 clip_history.py list        # print history (debug)
 python3 clip_history.py clear
 python3 clip_history.py --about

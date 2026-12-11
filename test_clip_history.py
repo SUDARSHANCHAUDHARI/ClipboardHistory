@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Tests for the clipboard secret filter. Run: python3 -m unittest test_clip_history.py"""
+"""Tests for the clipboard secret filter and stable copy ids. Run: python3 -m unittest test_clip_history.py"""
+import sys
 import unittest
 from unittest import mock
 
 import clip_history
-from clip_history import SECRET
+from clip_history import SECRET, key
 
 # Fake tokens are assembled at runtime so secret scanners don't flag this file.
 X = "A1b2C3d4E5f6G7h8I9j0K1l2"
@@ -61,6 +62,28 @@ class ConcealedTypeTest(unittest.TestCase):
 
     def test_saves_ordinary_copies(self):
         self.poll_with({"public.utf8-plain-text"}).assert_called_once_with(["Xk9#vQ2!mP"])
+
+
+class CopyByIdTest(unittest.TestCase):
+    def run_copy(self, history, entry_id):
+        with mock.patch.object(clip_history, "load", return_value=history), \
+             mock.patch.object(sys, "argv", ["clip_history.py", "copy", entry_id]):
+            clip_history.main()
+
+    @mock.patch.object(clip_history, "pbcopy")
+    def test_copies_same_entry_after_history_shifts(self, pbcopy):
+        drawn = ["c", "b", "a"]
+        entry_id = key(drawn[2])  # menu drawn, user clicks "a"
+        shifted = ["new", "c", "b", "a"]  # a poll inserted at index 0 before the click
+        self.run_copy(shifted, entry_id)
+        pbcopy.assert_called_once_with("a")
+
+    @mock.patch.object(clip_history, "pbcopy")
+    def test_unknown_id_exits_nonzero_without_copying(self, pbcopy):
+        with self.assertRaises(SystemExit) as ctx:
+            self.run_copy(["a"], key("gone"))
+        self.assertNotEqual(ctx.exception.code, 0)
+        pbcopy.assert_not_called()
 
 
 if __name__ == "__main__":

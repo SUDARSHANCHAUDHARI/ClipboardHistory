@@ -8,7 +8,7 @@ concealed/transient on the pasteboard. Stdlib only (pbpaste/pbcopy, osascript fo
 
 Usage:
   python3 clip_history.py poll        # capture current clipboard into history (called by the plugin)
-  python3 clip_history.py copy N      # re-copy history entry N to the clipboard
+  python3 clip_history.py copy ID     # re-copy the history entry with this ID (shown by `list`)
   python3 clip_history.py list        # print history (debug)
   python3 clip_history.py clear
   python3 clip_history.py --about
@@ -17,6 +17,7 @@ History file: ~/Library/Application Support/ClipboardHistory/history.json  (plai
 """
 import re
 import sys
+import hashlib
 import json
 import subprocess
 from pathlib import Path
@@ -35,6 +36,11 @@ SECRET = re.compile(r'((AKIA|ASIA)[0-9A-Z]{16}|gh[pousr]_[A-Za-z0-9]{20,}|github
 # nspasteboard.org markers set by password managers (1Password, Bitwarden) on copied secrets
 SKIP_TYPES = {"org.nspasteboard.ConcealedType", "org.nspasteboard.TransientType"}
 PB_TYPES_JS = 'ObjC.import("AppKit"); ObjC.deepUnwrap($.NSPasteboard.generalPasteboard.types).join("\\n")'
+
+
+def key(text: str) -> str:
+    # stable id for a menu item: the index shifts on every poll, the text hash does not
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()[:16]
 
 
 def load() -> list:
@@ -90,17 +96,17 @@ def main():
     elif arg == "poll":
         poll()
     elif arg == "list":
-        for i, x in enumerate(load()):
-            print(f"{i}: {x[:60]!r}")
+        for x in load():
+            print(f"{key(x)}: {x[:60]!r}")
     elif arg == "clear":
         save([])
     elif arg == "copy" and len(sys.argv) > 2:
-        items = load()
-        n = int(sys.argv[2])
-        if 0 <= n < len(items):
-            pbcopy(items[n])
+        match = next((x for x in load() if key(x) == sys.argv[2]), None)
+        if match is None:
+            sys.exit(f"no history entry with id {sys.argv[2]}")
+        pbcopy(match)
     else:
-        print("usage: clip_history.py poll|copy N|list|clear|--about")
+        print("usage: clip_history.py poll|copy ID|list|clear|--about")
 
 
 if __name__ == "__main__":
