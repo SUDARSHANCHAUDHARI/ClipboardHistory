@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Tests for the clipboard secret filter. Run: python3 -m unittest test_clip_history.py"""
 import unittest
+from unittest import mock
 
+import clip_history
 from clip_history import SECRET
 
 # Fake tokens are assembled at runtime so secret scanners don't flag this file.
@@ -41,6 +43,24 @@ class SecretFilterTest(unittest.TestCase):
         for text in PLAIN:
             with self.subTest(text):
                 self.assertIsNone(SECRET.search(text), text)
+
+
+class ConcealedTypeTest(unittest.TestCase):
+    def poll_with(self, types):
+        with mock.patch.object(clip_history, "pbpaste", return_value="Xk9#vQ2!mP"), \
+             mock.patch.object(clip_history, "pb_types", return_value=types), \
+             mock.patch.object(clip_history, "load", return_value=[]), \
+             mock.patch.object(clip_history, "save") as save:
+            clip_history.poll()
+        return save
+
+    def test_skips_password_manager_copies(self):
+        for t in clip_history.SKIP_TYPES:
+            with self.subTest(t):
+                self.poll_with({"public.utf8-plain-text", t}).assert_not_called()
+
+    def test_saves_ordinary_copies(self):
+        self.poll_with({"public.utf8-plain-text"}).assert_called_once_with(["Xk9#vQ2!mP"])
 
 
 if __name__ == "__main__":

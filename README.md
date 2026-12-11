@@ -9,7 +9,7 @@
   <img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT license">
 </p>
 
-Polls the macOS text clipboard and keeps a rolling history; lets you re-copy any entry. Skips likely secrets so credentials aren't persisted. Stdlib only (pbpaste/pbcopy).
+Polls the macOS text clipboard and keeps a rolling history; lets you re-copy any entry. Skips likely secrets so credentials aren't persisted, including anything a password manager (1Password, Bitwarden) marks concealed or transient on the pasteboard. Stdlib only (pbpaste/pbcopy, osascript).
 
 ## Screenshot
 
