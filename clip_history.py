@@ -3,7 +3,8 @@
 clip_history.py — ClipboardHistory helper (SudarshanTechLabs)
 
 Polls the macOS text clipboard and keeps a rolling history; lets you re-copy any entry.
-Skips likely secrets so credentials aren't persisted. Stdlib only (pbpaste/pbcopy).
+Skips likely secrets so credentials aren't persisted, including anything a password manager marks
+concealed/transient on the pasteboard. Stdlib only (pbpaste/pbcopy, osascript for pasteboard types).
 
 Usage:
   python3 clip_history.py poll        # capture current clipboard into history (called by the plugin)
@@ -31,6 +32,9 @@ SECRET = re.compile(r'((AKIA|ASIA)[0-9A-Z]{16}|gh[pousr]_[A-Za-z0-9]{20,}|github
                     r'sk-[A-Za-z0-9\-]{20,}|(sk|rk)_(live|test)_[A-Za-z0-9]{10,}|xox[abpr]-[A-Za-z0-9\-]{10,}|'
                     r'eyJ[A-Za-z0-9_\-]{5,}\.[A-Za-z0-9_\-]{5,}\.[A-Za-z0-9_\-]+|'
                     r'-----BEGIN|AIza[0-9A-Za-z\-_]{20,}|password|secret|api[_-]?key)', re.I)
+# nspasteboard.org markers set by password managers (1Password, Bitwarden) on copied secrets
+SKIP_TYPES = {"org.nspasteboard.ConcealedType", "org.nspasteboard.TransientType"}
+PB_TYPES_JS = 'ObjC.import("AppKit"); ObjC.deepUnwrap($.NSPasteboard.generalPasteboard.types).join("\\n")'
 
 
 def load() -> list:
@@ -52,6 +56,15 @@ def pbpaste() -> str:
         return ""
 
 
+def pb_types() -> set:
+    try:
+        out = subprocess.run(["osascript", "-l", "JavaScript", "-e", PB_TYPES_JS],
+                             capture_output=True, text=True, timeout=5).stdout
+    except (OSError, subprocess.TimeoutExpired):
+        return set()
+    return set(out.split())
+
+
 def pbcopy(text: str):
     try:
         subprocess.run(["pbcopy"], input=text, text=True, timeout=5)
@@ -61,7 +74,7 @@ def pbcopy(text: str):
 
 def poll():
     cur = pbpaste()
-    if not cur.strip() or len(cur) > 20000 or SECRET.search(cur):
+    if not cur.strip() or len(cur) > 20000 or SECRET.search(cur) or pb_types() & SKIP_TYPES:
         return
     items = load()
     if items and items[0] == cur:
