@@ -27,7 +27,7 @@ HIST = STORE / "history.json"
 MAX = 30
 
 ABOUT = ("\n  ClipboardHistory v1.0\n  Author:  Sudarshan Chaudhari\n  Company: SudarshanTechLabs\n"
-         "  © 2026 SudarshanTechLabs. All rights reserved.\n  sunny.sudarshan@gmail.com\n")
+         "  © 2026 SudarshanTechLabs. MIT License.\n  sunny.sudarshan@gmail.com\n")
 
 SECRET = re.compile(r'((AKIA|ASIA)[0-9A-Z]{16}|gh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|'
                     r'sk-[A-Za-z0-9\-]{20,}|(sk|rk)_(live|test)_[A-Za-z0-9]{10,}|xox[abpr]-[A-Za-z0-9\-]{10,}|'
